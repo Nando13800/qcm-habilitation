@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCM Habilitation électrique</title>
+<meta name="description" content="QCM de 10 questions sur l'habilitation électrique, avec une explication après chaque réponse. ANNUNZIATA Formation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1730;--panel:#1b2c55;--line:#3d5592;--yel:#ffc81e;--ink:#fff;--soft:#b9c5de;--ok:#35c77b;--ko:#ff6b62}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(90% 60% at 50% 25%,#1f3a80,var(--bg) 85%) var(--bg);color:var(--ink);font:500 17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before,body::after{content:"";height:12px;flex:none;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,var(--bg) 14px 28px)}
+main{flex:1;width:100%;max-width:640px;margin:auto;padding:18px 16px 28px;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.marque{text-align:center;color:var(--soft);font-weight:700;font-size:15px;margin:0 0 14px}
+h1,h2,.score{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,13vw,64px);text-align:center;text-transform:uppercase}
+h2{font-size:clamp(26px,7.4vw,36px);line-height:1.2}
+h2:focus{outline:0}
+p{margin:0}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Anton,Impact,sans-serif;text-anchor:middle}
+.frise{display:flex;list-style:none;margin:0 0 6px;padding:0}
+.frise li{flex:1;text-align:center;position:relative;font-size:13px;font-weight:700;color:var(--soft)}
+.frise li+li::before{content:"";position:absolute;height:3px;top:14px;right:calc(50% + 16px);left:calc(-50% + 16px);background:var(--line)}
+.frise li.fait::before,.frise li.ici::before{background:var(--yel)}
+.frise b{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 3px;border-radius:50%;border:3px solid var(--line);color:var(--soft);font-weight:800}
+.frise .ici b{border-color:var(--yel);color:var(--yel)}.frise .fait b{background:var(--yel);border-color:var(--yel);color:var(--bg)}
+.frise .ici{color:var(--yel)}
+.ou{color:var(--soft);font-size:15px;font-weight:700;margin:8px 0 6px}
+.choix{display:grid;gap:10px;margin:18px 0 0}
+button,.lien{font:700 17px/1.35 Inter,system-ui,sans-serif;min-height:56px;border-radius:16px;border:3px solid transparent;cursor:pointer;padding:12px 16px;color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;width:100%}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.choix button{background:var(--panel);border-color:var(--line);justify-content:flex-start;text-align:left;gap:12px}
+.choix i{flex:none;font-style:normal;font-weight:800;width:32px;height:32px;border-radius:9px;background:var(--bg);display:grid;place-items:center}
+.choix button:disabled{cursor:default}
+.choix .bon{background:var(--ok);border-color:var(--ok);color:#06180e}.choix .bon i{color:#fff}
+.choix .faux{border-color:var(--ko)}.choix .faux i{background:var(--ko);color:#1d0504}
+.choix .reste{color:var(--soft);border-color:transparent}
+.or{background:var(--yel);color:var(--bg);font-weight:800}
+.vide{background:none;border-color:var(--line)}
+.corr{margin:16px 0}.corr strong{display:block;font-size:20px;font-weight:800}
+.note{color:var(--soft);font-size:14px;text-align:center;margin-top:18px}
+.intro{text-align:center;max-width:32em;margin:12px auto 22px}
+#accueil,#fin,#jeu{flex:1;display:flex;flex-direction:column}
+#accueil svg{max-width:440px;margin:8px auto 16px}
+.score{font-size:clamp(96px,32vw,150px);text-align:center;color:var(--yel);line-height:1.15}
+#mot{text-align:center;font-size:19px;font-weight:700;margin-bottom:20px;text-wrap:balance}
+.bilan{list-style:none;padding:0;margin:0 0 22px;border-top:2px solid var(--line)}
+.bilan li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:2px solid var(--line)}
+.bilan b{font-weight:800}.bilan span{font-weight:800;color:var(--ok)}.bilan .revoir span{color:var(--yel)}
+.bilan small{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.partage{background:var(--panel);border-radius:16px;padding:16px;margin-bottom:22px;text-align:center}.partage p{font-weight:800;font-size:19px;line-height:1.35;margin-bottom:12px;text-wrap:balance}
+.act{display:grid;gap:10px}
+@media(hover:hover){.choix button:enabled:hover{border-color:var(--yel)}}
+</style></head><body><main>
+<p class="marque">ANNUNZIATA Formation</p>
+
+<section id="accueil">
+<h1>Habilitation électrique</h1>
+<svg viewBox="0 0 440 210" role="img" aria-label="Trois cubes marqués B, 2 et V sur un socle éclairé">
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc81e" stop-opacity="0"/><stop offset="1" stop-color="#ffc81e" stop-opacity=".38"/></linearGradient></defs>
+<path d="M40 10H400L360 178H80z" fill="url(#f)"/><ellipse cx="220" cy="178" rx="150" ry="24" fill="#6d5a1c" stroke="#ffc81e" stroke-width="4"/>
+<g id="cubes"></g></svg>
+<p class="intro">As-tu retenu les épisodes 1 à 5 ? 10 questions, environ 3 minutes, et une explication après chaque réponse.</p>
+<button class="or" id="go">Commencer le QCM</button>
+<p class="note">Ce QCM ne remplace pas la formation et ne vaut pas habilitation.</p>
+</section>
+
+<section id="jeu" hidden>
+<ol class="frise" id="frise" aria-label="Épisodes"></ol>
+<svg id="scene" viewBox="0 0 440 150" aria-hidden="true"></svg>
+<p class="ou" id="ou"></p>
+<h2 id="q" tabindex="-1"></h2>
+<div class="choix" id="choix"></div>
+<div id="corr" class="corr" role="status"></div>
+<button class="or" id="suite" hidden></button>
+</section>
+
+<section id="fin" hidden>
+<p class="score" id="score"></p>
+<p id="mot"></p>
+<div class="partage"><p>Copie ton résultat et colle&#8209;le dans les commentaires</p><button class="or" id="copie">Copier mon résultat</button></div>
+<ul class="bilan" id="bilan"></ul>
+<div class="act">
+<a class="lien vide" href="https://www.tiktok.com/@annunziata.formation" target="_blank" rel="noopener">Revoir les épisodes sur TikTok</a>
+<button class="vide" id="encore">Recommencer</button>
+</div>
+<p class="note">Ce QCM ne remplace pas la formation et ne vaut pas habilitation. Sources : INRS, Code du travail (art. R. 4226-2), arrêté du 9 juillet 2013.</p>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i), Y='#ffc81e', B='#0b1730', W='#fff', G='#b9c5de';
+const EP=["Qui t'habilite ?","Lire un symbole","Les effets du courant","Les domaines de tension","Le voisinage"];
+// ---- dessins ----
+const T=(s,x,y,z,c=W)=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}">${s}</text>`;
+const cube=(s,x,y,on)=>`<path d="M${x} ${y}l14-12h72l-14 12z" fill="${on?'#ffe07a':'#4a63a3'}"/><path d="M${x+72} ${y}l14-12v72l-14 12z" fill="${on?'#c9970a':'#182a58'}"/><rect x="${x}" y="${y}" width="72" height="72" fill="${on?Y:'#2c4583'}"/>`+T(s,x+36,y+56,52,on?B:W);
+const cubes=(a,on=[],y=52)=>a.map((s,i)=>cube(s,220-a.length*46+i*92,y,on.includes(i))).join('');
+const titre=n=>`<g transform="rotate(-3 220 75)"><rect x="118" y="14" width="204" height="126" rx="8" fill="#f6f1e4"/><rect x="118" y="14" width="204" height="36" rx="8" fill="${Y}"/>${T("TITRE D'HABILITATION",220,41,21,B)}<path d="M136 68h110M136 84h80" stroke="#9aa5bb" stroke-width="5" stroke-linecap="round"/>${n?`<path d="M222 122c8-24 20-26 16-6s8 6 14-4 10 4 16 0 12-8 34-4" fill="none" stroke="#1f3a80" stroke-width="4" stroke-linecap="round"/>`:`<path d="M216 122h88" stroke="${B}" stroke-width="3" stroke-dasharray="7 6"/>`+T('SIGNATURE ?',260,112,17,B)}</g>`;
+const bolt=(x,y,k,c=Y)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M8-60L-26 8H-2L-12 60 28-12H4L18-60z" fill="${c}"/>`;
+const plaque=(a,b)=>`<rect x="70" y="14" width="300" height="122" rx="18" fill="#1b2c55" stroke="#3d5592" stroke-width="4"/>${T(a,250,88,64,Y)}<text x="250" y="118" font-size="20" style="font-family:Inter;font-weight:800" fill="${W}">${b}</text>${bolt(122,75,.75)}`;
+const armoire=(x)=>`<path d="M${x+58} 34l16 8v84l-16 10z" fill="#5b6d9c"/><rect x="${x}" y="34" width="58" height="102" rx="5" fill="#a9b6d3"/><rect x="${x+7}" y="42" width="44" height="58" fill="${B}"/><path d="M${x+16} 46v50M${x+29} 46v50M${x+42} 46v50" stroke="#ff9a2e" stroke-width="7"/>`;
+const perso=(x,c='#f6f1e4')=>`<circle cx="${x}" cy="46" r="19" fill="${c}"/><path d="M${x-30} 136v-34a30 30 0 0 1 60 0v34z" fill="${c}"/>`;
+const casque=x=>`<path d="M${x-23} 40a23 23 0 0 1 46 0z" fill="${Y}"/><path d="M${x-28} 40h56" stroke="${Y}" stroke-width="6" stroke-linecap="round"/>`;
+$('cubes').innerHTML=cubes(['B','2','V'],[1],96);
+// ---- questions : e épisode, s dessin, q énoncé, c choix, r bonne réponse, x explication ----
+const Q=[
+{e:0,s:titre(0),q:"Tu as réussi ta formation. Qui signe ton titre d'habilitation\u00a0?",c:["Le formateur","L'organisme de formation","Ton employeur"],r:2,x:"L'organisme te forme, t'évalue et donne un avis. Mais celui qui t'habilite, c'est ton employeur."},
+{e:0,s:titre(1),q:"Ton titre est signé. Que faut\u2011il encore pour intervenir\u00a0?",c:["Être désigné par ton employeur","Rien, le titre suffit","Attendre la fin du mois"],r:0,x:"Le titre seul ne t'autorise pas à intervenir de ta propre initiative. Ton employeur doit aussi te désigner pour l'opération."},
+{e:1,s:cubes(['B','R'],[1]),q:"Dans BR, que veut dire le R\u00a0?",c:["Responsable de chantier","Intervention générale","Travaux de remplacement"],r:1,x:"B : basse et très basse tension. R : intervention générale. À ne pas confondre avec S, l'intervention élémentaire."},
+{e:1,s:cubes(['?','?','?']),q:"Tu es chargé de travaux en basse tension, au voisinage renforcé. Quel est ton symbole\u00a0?",c:["B1V","BR","B2V"],r:2,x:"B pour la basse tension, 2 pour chargé de travaux, V pour voisinage renforcé. B1V, c'est celui qui exécute."},
+{e:2,s:plaque('10 mA','dans la main'),q:"10\u00a0milliampères te traversent la main. Que se passe-t-il\u00a0?",c:["Tu sens juste un picotement","Tu ne peux plus lâcher","Tu ne sens rien du tout"],r:1,x:"À 10 mA, tes muscles se contractent : impossible de lâcher prise. Dès 0,5 mA, tu peux déjà sentir le courant."},
+{e:2,s:perso(220)+casque(220)+bolt(130,78,.8)+bolt(310,78,.8),q:"Ton collègue a pris une décharge. Il est vivant. Il\u00a0a\u00a0été…",c:["Électrisé","Électrocuté","Les deux mots veulent dire pareil"],r:0,x:"Électrisé : le courant t'a traversé. Électrocuté : tu en es mort."},
+{e:3,s:plaque('400\u00a0V','courant alternatif'),q:"Armoire électrique, 400\u00a0V en alternatif. Quel domaine de tension\u00a0?",c:["TBT","BT","HTA"],r:1,x:"En alternatif, la basse tension (BT) va d'au-dessus de 50\u00a0V jusqu'à 1\u00a0000\u00a0V."},
+{e:3,s:plaque('110\u00a0V','courant continu'),q:"Batteries d'un onduleur, 110\u00a0V en continu. Quel domaine de tension\u00a0?",c:["TBT","BT","HTA"],r:0,x:"En continu, la très basse tension (TBT) monte jusqu'à 120\u00a0V. Les mêmes 110\u00a0V en alternatif seraient de la BT."},
+{e:4,s:armoire(70)+`<path d="M156 92h124" stroke="${Y}" stroke-width="4" stroke-dasharray="9 7"/><rect x="184" y="70" width="68" height="44" rx="10" fill="${B}"/>`+T('2 m',218,103,32,Y)+perso(330)+casque(330),q:"En champ libre, tu peins un mur à 2\u00a0mètres d'une pièce nue sous 400\u00a0V. Es-tu au voisinage\u00a0?",c:["Oui, même sans rien toucher","Non, tant que je ne touche rien","Non, je ne suis pas électricien"],r:0,x:"Jusqu'à 50\u00a0000\u00a0V, le voisinage commence à moins de 3\u00a0mètres d'une pièce nue sous tension. Même pour peindre, il faut être habilité."},
+{e:4,s:armoire(188)+`<circle cx="292" cy="44" r="26" fill="${Y}"/>`+T('ON',292,54,26,B),q:"Tu dois travailler au voisinage, et on ne peut pas couper. Que fait-on\u00a0?",c:["On travaille vite, avec prudence","On met un panneau et on continue","On éloigne, on isole ou on met un obstacle"],r:2,x:"Trois solutions : éloigner, isoler, ou mettre un obstacle entre toi et la pièce nue sous tension."}];
+// ---- jeu : rep[i] = choix fait à la question i ----
+const K='qcm-ep1-5'; let rep=[],i=0;
+try{const s=JSON.parse(localStorage.getItem(K));if(Array.isArray(s)&&s.length<=10&&s.every(n=>n===0||n===1||n===2))rep=s}catch{}
+const garde=()=>{try{localStorage.setItem(K,JSON.stringify(rep))}catch{}};
+const vue=n=>{for(const s of['accueil','jeu','fin'])$(s).hidden=s!==n;scrollTo(0,0)};
+const frise=()=>{const e=Q[i].e;$('frise').innerHTML=EP.map((n,k)=>`<li class="${k<e?'fait':k===e?'ici':''}"${k===e?' aria-current="step"':''}><b>${k<e?'✓':k+1}</b>Ép. ${k+1}</li>`).join('')};
+function question(){
+  const o=Q[i];vue('jeu');frise();
+  $('scene').innerHTML=o.s;$('ou').textContent=`Question ${i+1} sur 10 · ${EP[o.e]}`;$('q').textContent=o.q;
+  $('choix').innerHTML=o.c.map((t,k)=>`<button data-k="${k}"><i>${'ABC'[k]}</i>${t}</button>`).join('');
+  $('corr').textContent='';$('suite').hidden=true;$('q').focus({preventScroll:true});
+}
+function corrige(k){
+  const o=Q[i],ok=k===o.r;rep[i]=k;garde();
+  for(const b of $('choix').children){const n=+b.dataset.k;b.disabled=true;b.className=n===o.r?'bon':n===k?'faux':'reste';if(n===o.r)b.firstChild.textContent='✓';else if(n===k)b.firstChild.textContent='✕'}
+  $('corr').innerHTML=`<strong>${ok?'Bonne réponse !':'Non, c\'était la réponse '+'ABC'[o.r]+'.'}</strong>${o.x}`;
+  $('suite').textContent=i<9?'Question suivante':'Voir mon score';$('suite').hidden=false;
+  $('suite').focus({preventScroll:true});$('suite').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+const points=()=>Q.filter((o,n)=>rep[n]===o.r).length;
+function fin(){
+  vue('fin');const p=points();$('score').textContent=p+'/10';
+  $('mot').textContent=p===10?'Sans faute. Tu as tout retenu des cinq épisodes.':p>=7?'Bien joué. Encore un ou deux points à revoir.':p>=4?'Les bases sont là. Revois les épisodes ci-dessous.':'Reprends les épisodes ci-dessous, puis refais le QCM.';
+  if(p===7)$('mot').textContent='Bien joué. Encore quelques points à revoir.';
+  $('bilan').innerHTML=EP.map((n,e)=>{const m=Q.map((o,k)=>[o,k]).filter(([o])=>o.e===e),r=m.filter(([o,k])=>rep[k]!==o.r);
+    return `<li class="${r.length?'revoir':''}"><b>Épisode ${e+1} : ${n}</b><span>${r.length?'À revoir':'Acquis'}</span>${r.map(([o])=>`<small>${o.q} <b>${o.c[o.r]}</b></small>`).join('')}</li>`}).join('');
+  $('copie').textContent='Copier mon résultat';
+}
+const reset=()=>{rep=[];i=0;garde();question()};
+$('go').onclick=()=>{i=rep.length;i<10?question():fin()};
+$('choix').onclick=ev=>{const b=ev.target.closest('button');if(b&&!b.disabled)corrige(+b.dataset.k)};
+$('suite').onclick=()=>{i++;i<10?question():fin()};
+$('encore').onclick=reset;
+$('copie').onclick=async()=>{const s=`J'ai fait ${points()}/10 au QCM habilitation électrique. Et toi ?`;try{await navigator.clipboard.writeText(s);$('copie').textContent='Résultat copié !'}catch{$('copie').textContent=s}};
+if(rep.length===10)fin();else if(rep.length)$('go').textContent=`Reprendre à la question ${rep.length+1}`;
+}</script></body></html>
